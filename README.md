@@ -1,59 +1,180 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Personal Blog
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based personal blog application for creating and managing posts, categories, and users. Includes authentication, admin controls, database migrations, and frontend assets built with Vite + Tailwind.
 
-## About Laravel
+## Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Framework: Laravel (PHP)
+- Languages: PHP, Blade (views), JavaScript, CSS
+- Build: Vite, Tailwind CSS
+- Testing: Pest / PHPUnit
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Key Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Authentication: Registration, login, password reset, and profile management.
+- Authorization: Admin users via `is_admin` column for gated actions.
+- Content: CRUD posts and category management.
+- Media: Public storage for uploaded assets (`php artisan storage:link`).
+- Migrations & Seeders: Database schema and initial data included.
 
-## Learning Laravel
+## Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP 8.1+ (confirm with `composer.json`)
+- Composer
+- Node.js + npm (or yarn)
+- Database: MySQL, MariaDB, or SQLite
+- (Local dev) Laragon, Valet, Homestead, or Docker recommended
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Quick Setup
 
-## Laravel Sponsors
+1. Clone and enter project:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+   ```bash
+   git clone <repo-url> personal-blog
+   cd personal-blog
+   ```
 
-### Premium Partners
+2. Install PHP dependencies:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+   ```bash
+   composer install
+   ```
+
+3. Install JS dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Copy environment file:
+
+   - Unix/macOS:
+
+     ```bash
+     cp .env.example .env
+     ```
+
+   - Windows (PowerShell):
+
+     ```powershell
+     Copy-Item .env.example .env
+     ```
+
+5. Generate app key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+6. Configure database in `.env`.
+7. Run migrations and seeders:
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+8. Create storage symlink:
+
+   ```bash
+   php artisan storage:link
+   ```
+
+9. Build assets (dev):
+
+   ```bash
+   npm run dev
+   ```
+
+   Build assets (production):
+
+   ```bash
+   npm run build
+   ```
+
+10. Serve the app:
+
+    ```bash
+    php artisan serve
+    ```
+
+    Or use Laragon / Valet / Docker as preferred.
+
+## Environment Variables
+
+Essential keys:
+
+- `APP_NAME`, `APP_ENV`, `APP_KEY`, `APP_URL`
+- `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
+- Mail and third-party credentials as needed.
+
+Example DB snippet:
+
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=personal_blog
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+## Database & Migrations
+
+- Migrations included for users, cache, jobs, categories, posts, and adding `is_admin`.
+- Models: `User`, `Post`, `Category` in `app/Models/`.
+
+## Routes & Views
+
+- Routes: [routes/web.php](routes/web.php) and [routes/auth.php](routes/auth.php)
+- Blade views and components: [resources/views](resources/views)
+- Frontend entry: [resources/js/app.js](resources/js/app.js)
+- Tailwind config: `tailwind.config.js`
+
+## Testing
+
+Run tests:
+
+```bash
+php artisan test
+# or
+./vendor/bin/pest
+```
+
+## Common Artisan Commands
+
+- `php artisan migrate`
+- `php artisan migrate:rollback`
+- `php artisan db:seed`
+- `php artisan cache:clear`
+- `php artisan queue:work`
+
+## Project Structure (high level)
+
+- `app/` — Controllers, Models, Middleware
+- `config/` — Config files
+- `database/` — Migrations, Factories, Seeders
+- `public/` — Web root
+- `resources/` — Views, CSS, JS
+- `routes/` — Route definitions
+- `tests/` — Automated tests
+
+## Development Notes
+
+- Auth scaffolding and routes live in [routes/auth.php](routes/auth.php).
+- Seed a user with `is_admin = 1` to create an admin account.
+- Ensure `storage/` and `bootstrap/cache` are writable.
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Fork the repo, create a feature branch, run tests, and submit a PR.
+- Follow PSR and Laravel conventions.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- MIT (see repository LICENSE or adapt as required).
+
+## Maintainers / Contact
+
+- Open issues in the repository for questions or feature requests.
+
+
